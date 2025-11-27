@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vehicle Service Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="app-container">
+    <div id="login-screen" class="card login-card">
+      <h1 class="logo">AutoCare<span>Hub</span></h1>
+      <p class="subtitle">Smart vehicle service & booking dashboard</p>
+      <form id="login-form">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Enter username" required />
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password" required />
+        <button type="submit" class="btn-primary">Login</button>
+        <p class="hint">Demo login: <b>admin</b> / <b>1234</b></p>
+      </form>
+    </div>
+
+    <div id="main-screen" class="card main-card hidden">
+      <header class="topbar">
+        <div>
+          <h2>AutoCareHub Dashboard</h2>
+          <p class="topbar-subtitle">Vehicle booking & service summary</p>
+        </div>
+        <div class="user-badge">
+          <div class="avatar">A</div>
+          <div>
+            <div id="user-name">Admin</div>
+            <small>Online</small>
+          </div>
+          <button id="logout-btn" class="btn-ghost">Logout</button>
+        </div>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="tab-btn" data-tab="vehicles">Vehicles</button>
+        <button class="tab-btn" data-tab="bookings">Bookings</button>
+        <button class="tab-btn" data-tab="profile">Profile</button>
+      </nav>
+
+      <section id="tab-dashboard" class="tab-content">
+        <div class="grid">
+          <div class="stat-card">
+            <h3>Total Vehicles</h3>
+            <div id="stat-total-vehicles" class="stat-number">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Upcoming Services</h3>
+            <div id="stat-upcoming" class="stat-number">0</div>
+          </div>
+          <div class="stat-card">
+            <h3>Completed Services</h3>
+            <div id="stat-completed" class="stat-number">0</div>
+          </div>
+        </div>
+
+        <h3 class="mt">Upcoming Service Bookings</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Reg. No.</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="upcoming-table-body">
+          </tbody>
+        </table>
+      </section>
+
+      <section id="tab-vehicles" class="tab-content hidden">
+        <h3>Manage Vehicles</h3>
+        <form id="vehicle-form" class="two-col-form">
+          <input type="text" id="v-owner" placeholder="Owner name" required />
+          <input type="text" id="v-model" placeholder="Vehicle model" required />
+          <input type="number" id="v-year" placeholder="Year" required />
+          <input type="text" id="v-reg" placeholder="Registration number" required />
+          <button class="btn-primary" type="submit">Add Vehicle</button>
+        </form>
+
+        <table class="data-table mt">
+          <thead>
+            <tr>
+              <th>Owner</th>
+              <th>Model</th>
+              <th>Year</th>
+              <th>Reg. No.</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="vehicle-table-body"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-bookings" class="tab-content hidden">
+        <h3>Book Service</h3>
+        <form id="booking-form" class="two-col-form">
+          <select id="b-vehicle" required>
+            <option value="">Select vehicle</option>
+          </select>
+          <input type="date" id="b-date" required />
+          <input type="text" id="b-type" placeholder="Service type (e.g. Full Service)" required />
+          <select id="b-status">
+            <option value="Upcoming">Upcoming</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <button class="btn-primary" type="submit">Add Booking</button>
+        </form>
+
+        <table class="data-table mt">
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Reg. No.</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="booking-table-body"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-profile" class="tab-content hidden">
+        <h3>User Profile</h3>
+        <p>This is a demo login system stored in the browser only. In a real app, this would connect to a secure backend.</p>
+        <ul class="profile-list">
+          <li><strong>Username:</strong> <span id="profile-username">admin</span></li>
+          <li><strong>Role:</strong> Service Manager</li>
+          <li><strong>Theme:</strong> Neon Glass UI</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
